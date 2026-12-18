@@ -11,6 +11,7 @@ var direction_x: float
 @export var acceleration := 600
 @export var friction := 1000
 var gravity = 600
+var dash = 3
 
 #custom jump/gravity
 @export_category('jump')
@@ -46,9 +47,17 @@ func move(delta):
 		velocity.x = move_toward(velocity.x, direction_x * speed, acceleration * delta)
 		$AnimationPlayer.play("run", -1, velocity.x/32 * direction_x)
 		print("Velocity x:  ", (velocity.x ))
+	
 		
+	
 	else: 
 		velocity.x = move_toward(velocity.x, 0, friction * delta)
+	
+	if	Input.is_action_just_pressed("dash") and is_on_floor():
+		velocity.x = move_toward(velocity.x * dash, 0, friction * delta)
+		print("dash on floor")
+	 
+	
 	if not is_on_floor():
 		velocity.y += get_custom_gravity() * delta
 	
@@ -64,6 +73,8 @@ func move(delta):
 		#print('shoot')
 		#print('$Timer.ReloadTimer.time_left:')
 		$Timer/ReloadTimer.start()	
+		
+	
 func get_custom_gravity() -> float:
 	return jump_gravity if velocity.y < 0.0 else fall_gravity
 

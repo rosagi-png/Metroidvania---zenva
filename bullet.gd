@@ -1,7 +1,7 @@
 extends Area2D
 
 var direction: Vector2
-var speed: int = 200
+var speed: int = 400
 const OFFSET = 10
 
 func _physics_process(delta: float) -> void:

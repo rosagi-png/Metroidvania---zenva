@@ -856,3 +856,17 @@ var snap_dir = direction.snapped(direction.ONE * step_size)
 //.ONE not found
 
 5:20 STOP (1hour)
+
+
+4:00
+trial implement 'dash' additional if under move()
+// no movement, ~input registers/prints
+moved under else:
+		if	Input.is_action_just_pressed("dash") and is_on_floor():
+		velocity.x = move_toward(velocity.x * dash, 0, friction * delta)
+		print("dash on floor")
+		
+		*working (temporary boost when shift press)
+	
+
+4:45 - *dash working (4.8)
